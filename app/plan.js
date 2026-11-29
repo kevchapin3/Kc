@@ -1,13 +1,21 @@
 // Weekly plan from the "working out" Claude project. Ship a new version to update installed apps.
 // "version": bump on every change. "effective": the app waits until this date (YYYY-MM-DD) to load it.
 // "update": optional list of changed days; installs on an earlier version replace only those days.
+// "cleanup": one-time history fixes when this version loads (removeSessionIds, removeEmpty, fillBlankWeights).
 // Without "update", the whole plan is swapped in (a new week). History is always kept (matched by exercise name).
 window.PROJECT_PLAN = {
- "version": "2026-11-23",
- "effective": "2026-11-22",
- "week": "2026-11-23 to 2026-11-29",
+ "version": "2026-11-29",
+ "effective": "2026-11-29",
+ "week": "2026-11-29 to 2026-12-05",
  "source": "working out project",
- "weekNote": "Week of 11/23 · Check Garmin each morning: 1 flag → match last week's reps on the heavy compound lifts; 2+ flags → drop the last set of every exercise. Sunday 11/29 is off.",
+ "weekNote": "New program from Sun 11/29 · Chest & back now Tue/Fri lunch · core Wed/Sat/Sun · new lifts = calibration week (leave ~2 in reserve) · always log the weight · Garmin each morning: 1 flag → match last week on heavy compounds; 2+ flags → drop the last set of every exercise.",
+ "cleanup": {
+  "removeSessionIds": [
+   "seed-arms-1"
+  ],
+  "removeEmpty": true,
+  "fillBlankWeights": true
+ },
  "unit": "lb",
  "days": [
   {
@@ -15,15 +23,15 @@ window.PROJECT_PLAN = {
    "exercises": [
     {
      "name": "Weighted dip",
-     "addedLoad": true,
      "increment": 5,
      "repMin": 6,
      "repMax": 10,
+     "addedLoad": true,
      "note": "Superset A1 with pull-ups · 90s rest after each pair · past +40, hold a DB between feet",
      "sets": [
       {
        "weight": 40,
-       "reps": 8
+       "reps": 10
       },
       {
        "weight": 40,
@@ -31,20 +39,20 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 8
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 8
       }
      ]
     },
     {
      "name": "Weighted pull-up",
-     "addedLoad": true,
      "increment": 5,
      "repMin": 5,
      "repMax": 8,
+     "addedLoad": true,
      "note": "Superset A2",
      "sets": [
       {
@@ -61,51 +69,49 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 6
       }
      ]
     },
     {
-     "name": "Hanging leg raise",
-     "addedLoad": true,
-     "increment": 5,
+     "name": "DB hammer curl",
+     "increment": 0,
      "repMin": 10,
      "repMax": 15,
-     "note": "Superset B1 · 5 lb DB between feet · 3-sec lowering · 60s rest",
+     "note": "Superset B1 · 25 lb DBs (max) · 60s rest · at 3×15 add 3-sec lowering",
      "sets": [
       {
-       "weight": 5,
+       "weight": 25,
        "reps": 12
       },
       {
-       "weight": 5,
+       "weight": 25,
        "reps": 12
       },
       {
-       "weight": 5,
+       "weight": 25,
        "reps": 12
       }
      ]
     },
     {
-     "name": "L-sit / tuck hold",
-     "kind": "hold",
+     "name": "DB overhead triceps extension",
      "increment": 0,
-     "repMin": 20,
-     "repMax": 30,
-     "note": "Superset B2",
+     "repMin": 10,
+     "repMax": 15,
+     "note": "Superset B2 · one 25 lb DB, two hands · 3-sec lowering",
      "sets": [
       {
-       "weight": 0,
-       "reps": 25
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 25
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 25
+       "weight": 25,
+       "reps": 12
       }
      ]
     }
@@ -113,7 +119,6 @@ window.PROJECT_PLAN = {
   },
   {
    "name": "Mon lunch · office gym",
-   "note": "Evening Pilates is fine.",
    "exercises": [
     {
      "name": "Seated DB shoulder press",
@@ -123,16 +128,16 @@ window.PROJECT_PLAN = {
      "note": "1 warm-up at 35 (don't log) · 2 min rest",
      "sets": [
       {
-       "weight": 45,
-       "reps": 10
-      },
-      {
-       "weight": 45,
-       "reps": 9
-      },
-      {
-       "weight": 45,
+       "weight": 50,
        "reps": 8
+      },
+      {
+       "weight": 50,
+       "reps": 7
+      },
+      {
+       "weight": 50,
+       "reps": 6
       }
      ]
     },
@@ -141,7 +146,7 @@ window.PROJECT_PLAN = {
      "increment": 5,
      "repMin": 12,
      "repMax": 15,
-     "note": "Superset C1 · reps per side · 60s rest · finish with a 5 lb drop set to failure",
+     "note": "Superset C1 · reps per side · cable behind body · 60s rest · 5 lb drop set to failure after last set",
      "sets": [
       {
        "weight": 10,
@@ -149,11 +154,11 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 10,
-       "reps": 14
+       "reps": 15
       },
       {
        "weight": 10,
-       "reps": 13
+       "reps": 14
       }
      ]
     },
@@ -166,15 +171,15 @@ window.PROJECT_PLAN = {
      "sets": [
       {
        "weight": 35,
-       "reps": 15
+       "reps": 16
       },
       {
        "weight": 35,
-       "reps": 15
+       "reps": 16
       },
       {
        "weight": 35,
-       "reps": 15
+       "reps": 16
       }
      ]
     },
@@ -186,20 +191,20 @@ window.PROJECT_PLAN = {
      "note": "1 warm-up at 100 (don't log) · 1-sec hold at top · 75s rest",
      "sets": [
       {
-       "weight": 150,
-       "reps": 12
+       "weight": 165,
+       "reps": 8
       },
       {
-       "weight": 150,
-       "reps": 11
+       "weight": 165,
+       "reps": 8
       },
       {
-       "weight": 150,
-       "reps": 10
+       "weight": 165,
+       "reps": 8
       },
       {
-       "weight": 150,
-       "reps": 10
+       "weight": 165,
+       "reps": 8
       }
      ]
     }
@@ -216,15 +221,15 @@ window.PROJECT_PLAN = {
      "note": "Superset A1 · 60s rest",
      "sets": [
       {
-       "weight": 15,
-       "reps": 12
+       "weight": 20,
+       "reps": 10
       },
       {
-       "weight": 15,
-       "reps": 11
+       "weight": 20,
+       "reps": 10
       },
       {
-       "weight": 15,
+       "weight": 20,
        "reps": 10
       }
      ]
@@ -238,86 +243,104 @@ window.PROJECT_PLAN = {
      "sets": [
       {
        "weight": 10,
-       "reps": 15
+       "reps": 20
       },
       {
        "weight": 10,
-       "reps": 14
+       "reps": 20
       },
       {
        "weight": 10,
-       "reps": 13
+       "reps": 16
       }
      ]
     },
     {
-     "name": "Weighted plank",
-     "kind": "hold",
-     "addedLoad": true,
+     "name": "KB single-arm row",
      "increment": 0,
-     "repMin": 30,
-     "repMax": 45,
-     "note": "+40 vest · 45s rest",
-     "sets": [
-      {
-       "weight": 40,
-       "reps": 30
-      },
-      {
-       "weight": 40,
-       "reps": 30
-      },
-      {
-       "weight": 40,
-       "reps": 30
-      }
-     ]
-    },
-    {
-     "name": "KB suitcase carry / march",
-     "kind": "hold",
-     "increment": 0,
-     "repMin": 40,
-     "repMax": 60,
-     "note": "55 lb KB · seconds per side",
+     "repMin": 10,
+     "repMax": 15,
+     "note": "55 lb KB (max) · reps per side · 60s rest · at 3×15 add 2-sec squeeze at top",
      "sets": [
       {
        "weight": 55,
-       "reps": 45
+       "reps": 12
       },
       {
        "weight": 55,
-       "reps": 45
+       "reps": 12
       },
       {
        "weight": 55,
-       "reps": 45
+       "reps": 12
       }
      ]
     }
    ]
   },
   {
-   "name": "Tue lunch · office gym (arms)",
+   "name": "Tue lunch · office gym (chest & back A)",
    "exercises": [
     {
-     "name": "Close-grip bench",
-     "increment": 10,
+     "name": "Incline DB press",
+     "increment": 5,
      "repMin": 6,
      "repMax": 10,
-     "note": "1–2 warm-ups (don't log) · 2 min rest",
+     "note": "Calibration week: start ~60s, leave 2 in reserve · 1–2 warm-ups (don't log) · 2 min rest",
      "sets": [
       {
-       "weight": 185,
-       "reps": 9
-      },
-      {
-       "weight": 185,
+       "weight": 0,
        "reps": 8
       },
       {
-       "weight": 185,
+       "weight": 0,
        "reps": 8
+      },
+      {
+       "weight": 0,
+       "reps": 8
+      }
+     ]
+    },
+    {
+     "name": "Chest-supported row",
+     "increment": 5,
+     "repMin": 8,
+     "repMax": 12,
+     "note": "Superset B1 · 60s rest · calibration week",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      }
+     ]
+    },
+    {
+     "name": "Cable fly",
+     "increment": 5,
+     "repMin": 12,
+     "repMax": 15,
+     "note": "Superset B2 · calibration week",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 12
+      },
+      {
+       "weight": 0,
+       "reps": 12
+      },
+      {
+       "weight": 0,
+       "reps": 12
       }
      ]
     },
@@ -326,7 +349,7 @@ window.PROJECT_PLAN = {
      "increment": 5,
      "repMin": 8,
      "repMax": 12,
-     "note": "75s rest",
+     "note": "Superset C1 · 60s rest",
      "sets": [
       {
        "weight": 65,
@@ -334,36 +357,11 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 65,
-       "reps": 11
+       "reps": 12
       },
       {
        "weight": 65,
-       "reps": 9
-      },
-      {
-       "weight": 65,
-       "reps": 9
-      }
-     ]
-    },
-    {
-     "name": "Incline DB curl",
-     "increment": 5,
-     "repMin": 10,
-     "repMax": 12,
-     "note": "Superset B1 · 60s rest",
-     "sets": [
-      {
-       "weight": 20,
-       "reps": 11
-      },
-      {
-       "weight": 20,
-       "reps": 11
-      },
-      {
-       "weight": 20,
-       "reps": 11
+       "reps": 10
       }
      ]
     },
@@ -372,52 +370,18 @@ window.PROJECT_PLAN = {
      "increment": 5,
      "repMin": 10,
      "repMax": 15,
-     "note": "Superset B2",
-     "sets": [
-      {
-       "weight": 35,
-       "reps": 10
-      },
-      {
-       "weight": 35,
-       "reps": 10
-      },
-      {
-       "weight": 35,
-       "reps": 10
-      }
-     ]
-    },
-    {
-     "name": "Rope hammer curl",
-     "increment": 5,
-     "repMin": 12,
-     "repMax": 15,
-     "note": "Finisher C1 · 2 rounds · straight into pushdown",
+     "note": "Superset C2",
      "sets": [
       {
        "weight": 40,
-       "reps": 14
+       "reps": 10
       },
       {
        "weight": 40,
        "reps": 10
-      }
-     ]
-    },
-    {
-     "name": "Rope pushdown",
-     "increment": 5,
-     "repMin": 10,
-     "repMax": 15,
-     "note": "Finisher C2",
-     "sets": [
-      {
-       "weight": 45,
-       "reps": 10
       },
       {
-       "weight": 45,
+       "weight": 40,
        "reps": 10
       }
      ]
@@ -436,26 +400,34 @@ window.PROJECT_PLAN = {
      "note": "Easy: 80–90 W, HR under ~119 · pair the HR strap · miles optional",
      "sets": [
       {
-       "weight": 0,
+       "weight": 8,
        "reps": 40
       }
      ]
     },
     {
-     "name": "Hanging oblique knee raise",
-     "kind": "bodyweight",
-     "increment": 0,
-     "repMin": 8,
-     "repMax": 10,
-     "note": "Optional core · reps per side",
+     "name": "Weighted hanging leg raise",
+     "increment": 5,
+     "repMin": 10,
+     "repMax": 15,
+     "addedLoad": true,
+     "note": "Superset A1 · DB between feet · 3-sec lowering · 60s rest",
      "sets": [
       {
-       "weight": 0,
-       "reps": 10
+       "weight": 5,
+       "reps": 13
       },
       {
-       "weight": 0,
-       "reps": 10
+       "weight": 5,
+       "reps": 13
+      },
+      {
+       "weight": 5,
+       "reps": 12
+      },
+      {
+       "weight": 5,
+       "reps": 12
       }
      ]
     },
@@ -465,15 +437,41 @@ window.PROJECT_PLAN = {
      "increment": 0,
      "repMin": 30,
      "repMax": 45,
-     "note": "Optional core · seconds per side",
+     "note": "Superset A2 · seconds per side",
      "sets": [
       {
        "weight": 0,
-       "reps": 30
+       "reps": 35
       },
       {
        "weight": 0,
-       "reps": 30
+       "reps": 35
+      },
+      {
+       "weight": 0,
+       "reps": 35
+      }
+     ]
+    },
+    {
+     "name": "Ab wheel rollout",
+     "kind": "bodyweight",
+     "increment": 0,
+     "repMin": 8,
+     "repMax": 12,
+     "note": "60s rest",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
       }
      ]
     }
@@ -481,14 +479,13 @@ window.PROJECT_PLAN = {
   },
   {
    "name": "Thu AM · home",
-   "note": "Thanksgiving.",
    "exercises": [
     {
      "name": "Weighted chin-up (palms toward you)",
-     "addedLoad": true,
      "increment": 5,
      "repMin": 5,
      "repMax": 8,
+     "addedLoad": true,
      "note": "Superset A1 · 90s rest after each pair · past +40, hold a DB between feet",
      "sets": [
       {
@@ -497,29 +494,33 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 8
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 8
       },
       {
        "weight": 40,
-       "reps": 7
+       "reps": 8
       }
      ]
     },
     {
      "name": "Feet-elevated weighted handle push-up",
-     "addedLoad": true,
      "increment": 0,
      "repMin": 10,
      "repMax": 15,
+     "addedLoad": true,
      "note": "Superset A2 · vest maxed · at 4×15 add 3-sec lowering",
      "sets": [
       {
        "weight": 40,
-       "reps": 13
+       "reps": 14
+      },
+      {
+       "weight": 40,
+       "reps": 14
       },
       {
        "weight": 40,
@@ -528,54 +529,48 @@ window.PROJECT_PLAN = {
       {
        "weight": 40,
        "reps": 12
-      },
-      {
-       "weight": 40,
-       "reps": 11
       }
      ]
     },
     {
-     "name": "Hanging oblique knee raise",
-     "kind": "bodyweight",
+     "name": "DB curl (3-sec lowering)",
      "increment": 0,
-     "repMin": 8,
-     "repMax": 10,
-     "note": "Superset B1 · reps per side · 60s rest",
+     "repMin": 10,
+     "repMax": 15,
+     "note": "Superset B1 · 25 lb DBs (max) · 60s rest",
      "sets": [
       {
-       "weight": 0,
-       "reps": 9
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 9
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 9
+       "weight": 25,
+       "reps": 12
       }
      ]
     },
     {
-     "name": "Hollow body hold",
-     "kind": "hold",
+     "name": "DB kickback",
      "increment": 0,
-     "repMin": 30,
-     "repMax": 45,
-     "note": "Superset B2",
+     "repMin": 12,
+     "repMax": 15,
+     "note": "Superset B2 · 25 lb DB · reps per arm",
      "sets": [
       {
-       "weight": 0,
-       "reps": 35
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 35
+       "weight": 25,
+       "reps": 12
       },
       {
-       "weight": 0,
-       "reps": 35
+       "weight": 25,
+       "reps": 12
       }
      ]
     }
@@ -583,7 +578,6 @@ window.PROJECT_PLAN = {
   },
   {
    "name": "Thu lunch · office gym",
-   "note": "Thanksgiving: if the office gym is closed, do this at the country club or right after the AM session.",
    "exercises": [
     {
      "name": "Standing barbell overhead press",
@@ -598,11 +592,11 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 105,
-       "reps": 9
+       "reps": 10
       },
       {
        "weight": 105,
-       "reps": 7
+       "reps": 8
       }
      ]
     },
@@ -619,7 +613,7 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 15,
-       "reps": 13
+       "reps": 15
       },
       {
        "weight": 15,
@@ -627,7 +621,7 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 15,
-       "reps": 12
+       "reps": 13
       }
      ]
     },
@@ -639,16 +633,16 @@ window.PROJECT_PLAN = {
      "note": "Superset C1 · 2-sec hold at top · 60s rest",
      "sets": [
       {
-       "weight": 135,
-       "reps": 10
+       "weight": 155,
+       "reps": 12
       },
       {
-       "weight": 135,
-       "reps": 10
+       "weight": 155,
+       "reps": 12
       },
       {
-       "weight": 135,
-       "reps": 10
+       "weight": 155,
+       "reps": 12
       }
      ]
     },
@@ -669,28 +663,28 @@ window.PROJECT_PLAN = {
       },
       {
        "weight": 65,
-       "reps": 15
+       "reps": 13
       }
      ]
     },
     {
-     "name": "Kneeling cable crunch",
+     "name": "Lat pulldown",
      "increment": 5,
-     "repMin": 12,
-     "repMax": 15,
-     "note": "1 warm-up at 45 (don't log)",
+     "repMin": 8,
+     "repMax": 12,
+     "note": "75s rest · calibration week",
      "sets": [
       {
-       "weight": 75,
-       "reps": 13
+       "weight": 0,
+       "reps": 10
       },
       {
-       "weight": 75,
-       "reps": 13
+       "weight": 0,
+       "reps": 10
       },
       {
-       "weight": 75,
-       "reps": 13
+       "weight": 0,
+       "reps": 10
       }
      ]
     }
@@ -708,15 +702,15 @@ window.PROJECT_PLAN = {
      "sets": [
       {
        "weight": 20,
-       "reps": 12
+       "reps": 13
       },
       {
        "weight": 20,
-       "reps": 12
+       "reps": 13
       },
       {
        "weight": 20,
-       "reps": 12
+       "reps": 13
       }
      ]
     },
@@ -725,19 +719,19 @@ window.PROJECT_PLAN = {
      "increment": 0,
      "repMin": 12,
      "repMax": 15,
-     "note": "Superset A2 · 55 lb KB (max) · 2-sec hold · reps per side",
+     "note": "Superset A2 · 55 lb KB (max) · now a 3-sec hold · reps per side",
      "sets": [
       {
        "weight": 55,
-       "reps": 15
+       "reps": 12
       },
       {
        "weight": 55,
-       "reps": 15
+       "reps": 12
       },
       {
        "weight": 55,
-       "reps": 13
+       "reps": 12
       }
      ]
     },
@@ -755,23 +749,18 @@ window.PROJECT_PLAN = {
      ]
     },
     {
-     "name": "Slow hanging leg raise",
-     "addedLoad": true,
-     "increment": 5,
-     "repMin": 10,
+     "name": "Reverse-grip DB curl",
+     "increment": 0,
+     "repMin": 12,
      "repMax": 15,
-     "note": "5 lb DB between feet · 3-sec lowering",
+     "note": "25 lb DBs · forearms/brachialis",
      "sets": [
       {
-       "weight": 5,
+       "weight": 25,
        "reps": 12
       },
       {
-       "weight": 5,
-       "reps": 12
-      },
-      {
-       "weight": 5,
+       "weight": 25,
        "reps": 12
       }
      ]
@@ -779,27 +768,89 @@ window.PROJECT_PLAN = {
    ]
   },
   {
-   "name": "Fri lunch · office gym",
-   "note": "Thanksgiving: if the office gym is closed, do this at the country club or right after the AM session.",
+   "name": "Fri lunch · office gym (chest & back B)",
    "exercises": [
+    {
+     "name": "Flat barbell bench",
+     "increment": 10,
+     "repMin": 6,
+     "repMax": 10,
+     "note": "Calibration week: start ~205 · 1–2 warm-ups (don't log) · 2 min rest",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 8
+      },
+      {
+       "weight": 0,
+       "reps": 8
+      },
+      {
+       "weight": 0,
+       "reps": 8
+      }
+     ]
+    },
+    {
+     "name": "Seated cable row",
+     "increment": 5,
+     "repMin": 8,
+     "repMax": 12,
+     "note": "Superset B1 · 60s rest · calibration week",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      }
+     ]
+    },
+    {
+     "name": "Pec deck",
+     "increment": 5,
+     "repMin": 12,
+     "repMax": 15,
+     "note": "Superset B2 · calibration week",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 12
+      },
+      {
+       "weight": 0,
+       "reps": 12
+      },
+      {
+       "weight": 0,
+       "reps": 12
+      }
+     ]
+    },
     {
      "name": "Preacher curl",
      "increment": 5,
      "repMin": 8,
      "repMax": 12,
-     "note": "75s rest",
+     "note": "Superset C1 · 60s rest",
      "sets": [
       {
-       "weight": 25,
-       "reps": 12
+       "weight": 30,
+       "reps": 8
       },
       {
-       "weight": 25,
-       "reps": 12
+       "weight": 30,
+       "reps": 8
       },
       {
-       "weight": 25,
-       "reps": 9
+       "weight": 30,
+       "reps": 8
       }
      ]
     },
@@ -808,97 +859,18 @@ window.PROJECT_PLAN = {
      "increment": 5,
      "repMin": 8,
      "repMax": 12,
-     "note": "75s rest · achy elbows → overhead cable extension instead",
+     "note": "Superset C2 · achy elbows → overhead cable extension instead",
      "sets": [
       {
-       "weight": 55,
+       "weight": 60,
        "reps": 11
       },
       {
-       "weight": 55,
-       "reps": 9
+       "weight": 60,
+       "reps": 10
       },
       {
-       "weight": 55,
-       "reps": 9
-      }
-     ]
-    },
-    {
-     "name": "Cable curl",
-     "increment": 5,
-     "repMin": 12,
-     "repMax": 15,
-     "note": "Superset B1 · 60s rest",
-     "sets": [
-      {
-       "weight": 40,
-       "reps": 13
-      },
-      {
-       "weight": 40,
-       "reps": 12
-      },
-      {
-       "weight": 40,
-       "reps": 12
-      }
-     ]
-    },
-    {
-     "name": "Rope pushdown (pump)",
-     "increment": 5,
-     "repMin": 12,
-     "repMax": 15,
-     "note": "Superset B2",
-     "sets": [
-      {
-       "weight": 45,
-       "reps": 13
-      },
-      {
-       "weight": 45,
-       "reps": 12
-      },
-      {
-       "weight": 45,
-       "reps": 11
-      }
-     ]
-    },
-    {
-     "name": "Reverse-grip EZ curl",
-     "increment": 5,
-     "repMin": 12,
-     "repMax": 15,
-     "sets": [
-      {
-       "weight": 40,
-       "reps": 13
-      },
-      {
-       "weight": 40,
-       "reps": 11
-      }
-     ]
-    },
-    {
-     "name": "Ab wheel rollout",
-     "kind": "bodyweight",
-     "increment": 0,
-     "repMin": 8,
-     "repMax": 12,
-     "sets": [
-      {
-       "weight": 0,
-       "reps": 9
-      },
-      {
-       "weight": 0,
-       "reps": 9
-      },
-      {
-       "weight": 0,
+       "weight": 60,
        "reps": 9
       }
      ]
@@ -906,7 +878,7 @@ window.PROJECT_PLAN = {
    ]
   },
   {
-   "name": "Sat · bike",
+   "name": "Sat · bike + core",
    "exercises": [
     {
      "name": "Bike",
@@ -917,8 +889,164 @@ window.PROJECT_PLAN = {
      "note": "No Garmin flags → add 3–4 × 1 min hard (~200 W), full recovery between",
      "sets": [
       {
+       "weight": 8,
+       "reps": 40
+      }
+     ]
+    },
+    {
+     "name": "Weighted plank",
+     "kind": "hold",
+     "addedLoad": true,
+     "increment": 0,
+     "repMin": 30,
+     "repMax": 60,
+     "note": "Superset A1 · +40 vest · 45s rest",
+     "sets": [
+      {
+       "weight": 40,
+       "reps": 35
+      },
+      {
+       "weight": 40,
+       "reps": 35
+      },
+      {
+       "weight": 40,
+       "reps": 35
+      }
+     ]
+    },
+    {
+     "name": "Hanging oblique knee raise",
+     "kind": "bodyweight",
+     "increment": 0,
+     "repMin": 8,
+     "repMax": 12,
+     "note": "Superset A2 · reps per side",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
+      }
+     ]
+    },
+    {
+     "name": "KB suitcase carry / march",
+     "kind": "hold",
+     "increment": 0,
+     "repMin": 45,
+     "repMax": 60,
+     "note": "55 lb KB · seconds per side",
+     "sets": [
+      {
+       "weight": 55,
+       "reps": 50
+      },
+      {
+       "weight": 55,
+       "reps": 50
+      },
+      {
+       "weight": 55,
+       "reps": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Sun · core",
+   "exercises": [
+    {
+     "name": "L-sit / tuck hold",
+     "kind": "hold",
+     "increment": 0,
+     "repMin": 25,
+     "repMax": 35,
+     "note": "Superset A1 · 45s rest",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 30
+      },
+      {
+       "weight": 0,
+       "reps": 30
+      },
+      {
+       "weight": 0,
+       "reps": 30
+      }
+     ]
+    },
+    {
+     "name": "Hollow body hold",
+     "kind": "hold",
+     "increment": 0,
+     "repMin": 35,
+     "repMax": 45,
+     "note": "Superset A2",
+     "sets": [
+      {
        "weight": 0,
        "reps": 40
+      },
+      {
+       "weight": 0,
+       "reps": 40
+      },
+      {
+       "weight": 0,
+       "reps": 40
+      }
+     ]
+    },
+    {
+     "name": "Slow hanging leg raise",
+     "increment": 5,
+     "repMin": 10,
+     "repMax": 15,
+     "addedLoad": true,
+     "note": "5 lb DB between feet · 3-sec lowering · 60s rest",
+     "sets": [
+      {
+       "weight": 5,
+       "reps": 12
+      },
+      {
+       "weight": 5,
+       "reps": 12
+      },
+      {
+       "weight": 5,
+       "reps": 12
+      }
+     ]
+    },
+    {
+     "name": "Ab wheel rollout (max)",
+     "kind": "bodyweight",
+     "increment": 0,
+     "repMin": 8,
+     "repMax": 15,
+     "note": "2 sets to 1 short of form breaking · sore from Saturday → skip this one",
+     "sets": [
+      {
+       "weight": 0,
+       "reps": 10
+      },
+      {
+       "weight": 0,
+       "reps": 10
       }
      ]
     }

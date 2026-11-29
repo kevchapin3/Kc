@@ -60,6 +60,18 @@ function replacePlan(state, days, { keepCustom = true } = {}) {
   state.plan.days = [...out, ...custom];
   state.seeded = [...new Set([...(state.seeded || []), ...out.map(d => d.id)])];
 }
+// One-time history fixes shipped with a plan version.
+function cleanupSessions(state, c) {
+  const drop = new Set(c.removeSessionIds || []), before = state.sessions.length; let filled = 0;
+  state.sessions = state.sessions.filter(x => !drop.has(x.id) &&
+    !(c.removeEmpty && !x.exercises.some(e => e.sets.some(st => st.reps !== '' && st.reps != null))));
+  if (c.fillBlankWeights) state.sessions.forEach(x => x.exercises.forEach(e => {
+    if ((e.kind || 'lift') !== 'lift') return;
+    e.sets.forEach((st, i) => { if (st.reps !== '' && st.reps != null && st.weight === '' && Number(e.targets?.[i]?.weight)) { st.weight = Number(e.targets[i].weight); filled++; } });
+  }));
+  const removed = before - state.sessions.length;
+  return [removed && `removed ${removed} empty or old entr${removed === 1 ? 'y' : 'ies'}`, filled && `filled ${filled} blank weight${filled === 1 ? '' : 's'} with the target`].filter(Boolean).join(' and ');
+}
 // Apply the plan shipped in plan.js once per version.
 function applyProjectPlan(state) {
   const P = window.PROJECT_PLAN;
@@ -80,9 +92,11 @@ function applyProjectPlan(state) {
   } else replacePlan(state, structuredClone(P.days));
   if (P.unit) state.unit = P.unit;
   state.planVersion = P.version;
+  const cleaned = P.cleanup ? cleanupSessions(state, P.cleanup) : '';
   if (P.weekNote) state.weekNote = P.weekNote; else delete state.weekNote;
-  state.planNotice = partial ? `Updated ${P.update.join(' and ')} from the “working out” project. Other days and your logged sessions are unchanged.`
-    : `Plan updated from the “working out” project (${P.version}). Your logged sessions are unchanged.`;
+  state.planNotice = partial ? `Updated ${P.update.join(' and ')} from the “working out” project. Other days are unchanged.`
+    : `Plan updated from the “working out” project (${P.version}).`;
+  state.planNotice += cleaned ? ` History cleanup: ${cleaned}.` : ' Your logged sessions are unchanged.';
 }
 
 // History shipped with the app: Tuesday 11/17 arm day.
@@ -200,8 +214,21 @@ function exHistory(exId) {
 
 function finish() {
   const d = S.draft;
+  // A weighted set logged with reps but no weight: use the target weight (what the placeholder showed).
+  // On a calibration lift (no target yet) there's nothing to assume, so ask for it.
+  const missing = [];
+  d.exercises.forEach((ex, ei) => { if ((ex.kind || 'lift') !== 'lift') return; ex.sets.forEach((st, si) => {
+    if (st.reps === '' || st.weight !== '') return;
+    if (Number(ex.targets[si]?.weight)) st.weight = ex.targets[si].weight; else missing.push([ei, si, ex.name]);
+  }); });
+  if (missing.length) {
+    const [ei, si, name] = missing[0];
+    alert(`Enter the weight you used for ${name}, set ${si + 1}. It's a calibration lift, so the app needs it to set next week's target.`);
+    save(); render();
+    const w = $(`[data-e="${ei}"][data-s="${si}"][data-k="weight"]`); if (w) { w.scrollIntoView({ block: 'center' }); w.focus(); }
+    return;
+  }
   d.exercises.forEach(ex => ex.sets.forEach(s => {
-    if (s.reps !== '' && s.weight === '') s.weight = ''; // keep blanks as skipped
     if (s.weight !== '') s.weight = Number(s.weight); if (s.reps !== '') s.reps = Number(s.reps);
   }));
   S.sessions.push(d);
