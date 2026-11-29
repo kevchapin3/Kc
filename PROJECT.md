@@ -21,7 +21,7 @@ Repo content in a project doesn't refresh on its own. Sync the GitHub content in
 
 ## Notation in workouts.md
 `185×8` weight × reps · `+40×6` 6 reps with 40 lb added (vest/DB) · `×8` bodyweight reps · `30s` hold · `+40 · 30s` loaded hold ·
-`2 mi / 30 min` cardio · `[…]` = the target for that set · `skip` = not done · `?` = weight not found yet.
+`2 mi / 30 min` cardio · `[…]` = the target for that set · `skip` = not done · `new×8` = target for a lift with no weight yet (calibration) · `?` = weight missing from the log.
 
 ## Sending plan changes back
 Reply with the **whole** updated plan as one JSON code block in this shape. Kevin pastes your full reply into the app (Sync → Import), or gives it to Claude Code to ship as a new `app/plan.js`.

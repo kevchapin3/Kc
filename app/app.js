@@ -16,12 +16,12 @@ function range(ex) {
   return `${r} · +${ex.increment} ${S.unit} at top`;
 }
 // Format one set (target or actual) for the exercise's kind.
-function fmt(ex, x) {
+function fmt(ex, x, isTarget = false) {
   const k = kindOf(ex), w = x.weight, r = x.reps, load = Number(w) ? `${ex.addedLoad ? '+' : ''}${w} · ` : '';
   if (k === 'cardio') return [Number(w) ? `${w} mi` : '', r !== '' && r != null && Number(r) ? `${r} min` : ''].filter(Boolean).join(' / ') || '—';
   if (k === 'hold') return `${load}${r}s`;
   if (k === 'bodyweight') return `×${r}`;
-  const wt = !Number(w) ? '?' : (ex.addedLoad ? '+' : '') + w;
+  const wt = !Number(w) ? (isTarget ? 'new' : '?') : (ex.addedLoad ? '+' : '') + w;
   return `${wt}×${r}`;
 }
 
@@ -175,7 +175,7 @@ function renderLog() {
       ${k === 'lift' && ex.targets.some(t => !Number(t.weight)) ? '<p class="mute" style="margin:0 0 6px">First time: use set 1 to find your weight, then keep it for every working set.</p>' : ''}
       <table><tr><th>${k === 'cardio' ? '' : 'Set'}</th><th>Target</th>${hasW ? `<th>${wLabel}</th>` : ''}<th>${rLabel}</th><th></th></tr>
       ${ex.sets.map((s, si) => `<tr class="${s.reps !== '' ? 'done' : ''}"><td>${k === 'cardio' ? '' : si + 1}</td>
-        <td class="tgt">${esc(fmt(ex, ex.targets[si]))}</td>
+        <td class="tgt">${esc(fmt(ex, ex.targets[si], true))}</td>
         ${hasW ? `<td><input inputmode="decimal" data-e="${ei}" data-s="${si}" data-k="weight" value="${esc(s.weight)}" placeholder="${Number(ex.targets[si].weight) ? ex.targets[si].weight : '?'}"></td>` : ''}
         <td><input inputmode="numeric" data-e="${ei}" data-s="${si}" data-k="reps" value="${esc(s.reps)}" placeholder="${ex.targets[si].reps}"></td>
         <td><button class="btn ghost small" data-hit="${ei}.${si}" title="Hit target">✓</button></td></tr>`).join('')}
@@ -196,9 +196,9 @@ function renderLog() {
       const w = v.querySelector(`[data-e="${ei}"][data-s="${si}"][data-k="weight"]`); w.focus(); w.placeholder = 'enter weight'; return;
     }
     if (k === 'cardio' && !Number(t.reps)) { const r = v.querySelector(`[data-e="${ei}"][data-s="${si}"][data-k="reps"]`); r.focus(); r.placeholder = 'minutes'; return; }
-    const weight = k === 'bodyweight' || k === 'hold' ? '' : k === 'cardio' ? (cur.weight !== '' ? cur.weight : (Number(t.weight) || ''))
-      : (cur.weight !== '' && !Number(t.weight) ? cur.weight : t.weight);
-    ex.sets[si] = { weight, reps: t.reps }; save(); render();
+    // ✓ fills in whatever is still blank from the target; anything typed is kept.
+    const weight = k === 'bodyweight' || k === 'hold' ? '' : cur.weight !== '' ? cur.weight : k === 'cardio' ? (Number(t.weight) || '') : t.weight;
+    ex.sets[si] = { weight, reps: cur.reps !== '' ? cur.reps : t.reps }; save(); render();
   });
   $('#ddate').onchange = e => { d.date = e.target.value; save(); };
   $('#notes').oninput = e => { d.notes = e.target.value; save(); };
@@ -221,6 +221,12 @@ function finish() {
     if (st.reps === '' || st.weight !== '') return;
     if (Number(ex.targets[si]?.weight)) st.weight = ex.targets[si].weight; else missing.push([ei, si, ex.name]);
   }); });
+  const noReps = [];
+  d.exercises.forEach((ex, ei) => { if ((ex.kind || 'lift') === 'lift') ex.sets.forEach((st, si) => { if (st.weight !== '' && st.reps === '') noReps.push([ei, si, ex.name]); }); });
+  if (noReps.length && !confirm(`${noReps.length} set${noReps.length === 1 ? ' has' : 's have'} a weight but no reps (first: ${noReps[0][2]}, set ${noReps[0][1] + 1}). They'll be saved as skipped.\n\nOK = save anyway · Cancel = go back and add reps`)) {
+    const [ei, si] = noReps[0]; const r = $(`[data-e="${ei}"][data-s="${si}"][data-k="reps"]`); if (r) { r.scrollIntoView({ block: 'center' }); r.focus(); }
+    return;
+  }
   if (missing.length) {
     const [ei, si, name] = missing[0];
     alert(`Enter the weight you used for ${name}, set ${si + 1}. It's a calibration lift, so the app needs it to set next week's target.`);
@@ -249,7 +255,7 @@ function finish() {
 function resultCard(r) {
   return `<div class="card"><h2>Next ${esc(r.day)} targets</h2><p class="mute">Updated from your ${esc(r.date)} session. ↑ heavier · + more reps · ↓ deload · ✓set weight found</p>
     ${r.changes.map(c => `<div><b>${esc(c.name)}</b><div class="mute">${c.sets.map((s, i) =>
-      `<span class="${s.to.change === 'up' || s.to.change === 'found' ? 'up' : s.to.change === 'down' ? 'down' : ''}">S${i + 1} ${esc(fmt(c.ex || {}, s.to))}${({ up: '↑', down: '↓', reps: '+', found: ' ✓set' })[s.to.change] || ''}</span>`).join(' · ')}</div></div>`).join('')}</div>`;
+      `<span class="${s.to.change === 'up' || s.to.change === 'found' ? 'up' : s.to.change === 'down' ? 'down' : ''}">S${i + 1} ${esc(fmt(c.ex || {}, s.to, true))}${({ up: '↑', down: '↓', reps: '+', found: ' ✓set' })[s.to.change] || ''}</span>`).join(' · ')}</div></div>`).join('')}</div>`;
 }
 
 /* ---------- Plan ---------- */
@@ -321,10 +327,10 @@ function toMarkdown(all = false) {
   const sorted = S.sessions.slice().sort((a, b) => a.date.localeCompare(b.date));
   const since = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10);
   const recent = all ? sorted : sorted.filter((x, i) => x.date >= since || i >= sorted.length - 12);
-  return `# Workout log export (${today()})\n\nUnits: ${S.unit}. Per set: weight×reps (target in brackets). +40×6 = 6 reps with 40 ${S.unit} added (vest). ×8 = bodyweight reps. 30s = timed hold. ? = weight not found yet.\n\n## Current plan / next targets\n` +
-    S.plan.days.map(d => `\n### ${d.name}\n` + d.exercises.map(e => `- ${e.name} (${range(e)}${e.note ? `; ${e.note}` : ''}): ${e.sets.map(s => fmt(e, s)).join(', ')}`).join('\n')).join('\n') +
+  return `# Workout log export (${today()})\n\nUnits: ${S.unit}. Per set: weight×reps (target in brackets). +40×6 = 6 reps with 40 ${S.unit} added (vest). ×8 = bodyweight reps. 30s = timed hold. new×8 = target for a lift with no weight set yet (calibration); ? = weight missing from the log.\n\n## Current plan / next targets\n` +
+    S.plan.days.map(d => `\n### ${d.name}\n` + d.exercises.map(e => `- ${e.name} (${range(e)}${e.note ? `; ${e.note}` : ''}): ${e.sets.map(s => fmt(e, s, true)).join(', ')}`).join('\n')).join('\n') +
     `\n\n## Recent sessions\n` + recent.map(s => `\n### ${s.date} — ${s.dayName}\n` + s.exercises.map(e =>
-      `- ${e.name}: ${e.sets.map((x, i) => x.reps === '' ? `skip [${fmt(e, e.targets[i])}]` : `${fmt(e, x)} [${fmt(e, e.targets[i])}]`).join(', ')}`).join('\n') +
+      `- ${e.name}: ${e.sets.map((x, i) => x.reps === '' ? `skip [${fmt(e, e.targets[i], true)}]` : `${fmt(e, x)} [${fmt(e, e.targets[i], true)}]`).join(', ')}`).join('\n') +
       (s.notes ? `\n- Notes: ${s.notes}` : '')).join('\n') + PROJECT_ASK;
 }
 
